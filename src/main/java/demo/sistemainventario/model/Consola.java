@@ -1,0 +1,50 @@
+package demo.sistemainventario.model;
+
+public class Consola extends Producto{
+
+    private int almacenamiento;
+    private String condicion;
+
+    //Constructor
+    public Consola(String id, String nombreProducto, String marca, int annoLanzamiento, int stock, double precio, int almacenamiento, String condicion) {
+        super(id, nombreProducto, marca, annoLanzamiento, stock, precio);
+        this.almacenamiento = almacenamiento;
+        this.condicion = condicion;
+    }
+
+    //Getters y Setters
+    public int getAlmacenamiento() {
+        return almacenamiento;
+    }
+
+    public void setAlmacenamiento(int almacenamiento) {
+        if( 32 > almacenamiento || almacenamiento > 2000){
+            throw new IllegalArgumentException("El almacenamiento debe estar entre 32 y 2000 GB");
+        }
+
+        this.almacenamiento = almacenamiento;
+    }
+
+    public String getCondicion() {
+        return condicion;
+    }
+
+    public void setCondicion(String condicion) {
+        if (condicion == null || condicion.trim().isEmpty()){
+            throw new IllegalArgumentException("La condicion no puede ser nula ni estar vacia");
+        }
+        this.condicion = condicion;
+    }
+
+    //Metodo abstracto de Producto
+    @Override
+    public double calcularPrecioCompra() {
+        double precioFinal = precio;
+        if (getCondicion().equals("Nueva")){
+            precioFinal += 15000;
+        }else if (getCondicion().equals("Usada")){
+            precioFinal = precio * 0.80;
+        }
+        return precioFinal;
+    }
+}

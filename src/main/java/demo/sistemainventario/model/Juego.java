@@ -5,10 +5,7 @@ public class Juego extends Producto{
     private String plataforma;
     private String clasificacion;
 
-    //Constructores
-    public Juego() {
-    }
-
+    //Constructor
     public Juego(String id, String nombreProducto, String marca, int annoLanzamiento, int stock, double precio, String plataforma, String clasificacion) {
         super(id, nombreProducto, marca, annoLanzamiento, stock, precio);
         this.plataforma = plataforma;
@@ -21,6 +18,9 @@ public class Juego extends Producto{
     }
 
     public void setPlataforma(String plataforma) {
+        if(plataforma == null || plataforma.trim().isEmpty()){
+            throw new IllegalArgumentException("Plataforma no puede ser nulo ni estar vacio");
+        }
         this.plataforma = plataforma;
     }
 
@@ -29,12 +29,19 @@ public class Juego extends Producto{
     }
 
     public void setClasificacion(String clasificacion) {
+        if(clasificacion == null || clasificacion.trim().isEmpty()){
+            throw new IllegalArgumentException("La clasificacion no puede ser nulo ni estar vacia");
+        }
         this.clasificacion = clasificacion;
     }
 
     //Metodo abstracto de Producto
     @Override
     public double calcularPrecioCompra() {
-        return 0;
+        double precioFinal = precio;
+        if( ANIO_ACTUAL - annoLanzamiento > 5){
+            precioFinal = precio * 0.85;
+        }
+        return precioFinal;
     }
 }

@@ -3,7 +3,7 @@ package demo.sistemainventario.model;
 import java.time.Year;
 
 public abstract class Producto {
-protected static final int ANIO_ACTUAL = Year.now().getValue();
+public static final int ANIO_ACTUAL = Year.now().getValue();
 
 protected String id;
 protected String nombreProducto;
@@ -12,13 +12,7 @@ protected int annoLanzamiento;
 protected int stock;
 protected double precio;
 
-    //Constructor Sin parámetros
-    public Producto() {
-    }
-
-    //Constructor con parámetros
-
-
+    //Constructor
     public Producto(String id, String nombreProducto, String marca, int annoLanzamiento, int stock, double precio) {
         this.id = id;
         this.nombreProducto = nombreProducto;
