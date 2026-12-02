@@ -1,6 +1,6 @@
 package demo.sistemainventario.model;
 
-public class Consola extends Producto{
+public class Consola extends Producto implements Garantizable{
 
     private int almacenamiento;
     private String condicion;
@@ -46,5 +46,19 @@ public class Consola extends Producto{
             precioFinal = precio * 0.80;
         }
         return precioFinal;
+    }
+
+    @Override
+    public int obtenerMesesGarantia() {
+        if(condicion.equals("Nueva")){
+            return 12;
+        }else if(condicion.equals("Reacondicionada")){
+            return 6;
+        } else if (condicion.equals("Usada")) {
+            return 0;
+        }
+
+        //return requerido por el metodo se puede simplificar eliminando el else if de "Usada"
+        return 0;
     }
 }
