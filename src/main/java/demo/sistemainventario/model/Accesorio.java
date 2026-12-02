@@ -1,13 +1,13 @@
 package demo.sistemainventario.model;
 
-public class Accesorio extends Producto {
+public class Accesorio extends Producto implements Garantizable {
     private String tipoPeriferico;
-    private int garantia;
+    private String condicion;
 
-    public Accesorio(String id, String nombreProducto, String marca, int annoLanzamiento, int stock, double precio, String tipoPeriferico, int garantia) {
+    public Accesorio(String id, String nombreProducto, String marca, int annoLanzamiento, int stock, double precio, String tipoPeriferico, String condicion) {
         super(id, nombreProducto, marca, annoLanzamiento, stock, precio);
         this.tipoPeriferico = tipoPeriferico;
-        this.garantia = garantia;
+        this.condicion = condicion;
     }
 
     public String getTipoPeriferico() {
@@ -21,23 +21,37 @@ public class Accesorio extends Producto {
         this.tipoPeriferico = tipoPeriferico;
     }
 
-    public int getGarantia() {
-        return garantia;
+    public String getCondicion() {
+        return condicion;
     }
 
-    public void setGarantia(int garantia) {
-        if(garantia < 0 || garantia > 24){
-            throw new IllegalArgumentException("La garantia debe estar entre 0 y 24 meses");
+    public void setCondicion(String condicion) {
+        if(condicion == null || condicion.trim().isEmpty()){
+            throw new IllegalArgumentException("La condicion no puede ser nulo ni estar vacio");
         }
-        this.garantia = garantia;
+        this.condicion = condicion;
     }
 
     @Override
     public double calcularPrecioCompra() {
-        double precioFinal = precio;
+
+        int garantia = obtenerMesesGarantia();
+
         if (garantia > 0){
-            return precioFinal = precio * garantia;
+            return precio + 500 * garantia;
         }
-        return precioFinal;
+        return precio;
+    }
+
+    @Override
+    public int obtenerMesesGarantia() {
+        if(condicion.equals("Nueva")){
+            return 6;
+        } else if(condicion.equals("Reacondicionada")){
+            return 3;
+        } else if(condicion.equals("Usada")){
+            return 0;
+        }
+        return 0;
     }
 }
