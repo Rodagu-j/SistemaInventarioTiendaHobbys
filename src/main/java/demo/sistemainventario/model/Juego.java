@@ -8,8 +8,8 @@ public class Juego extends Producto{
     //Constructor
     public Juego(String id, String nombreProducto, String marca, int annoLanzamiento, int stock, double precio, String plataforma, String clasificacion) {
         super(id, nombreProducto, marca, annoLanzamiento, stock, precio);
-        this.plataforma = plataforma;
-        this.clasificacion = clasificacion;
+        setPlataforma(plataforma);
+        setClasificacion(clasificacion);
     }
 
     //Getters y Setters

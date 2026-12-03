@@ -14,12 +14,12 @@ protected double precio;
 
     //Constructor
     public Producto(String id, String nombreProducto, String marca, int annoLanzamiento, int stock, double precio) {
-        this.id = id;
-        this.nombreProducto = nombreProducto;
-        this.marca = marca;
-        this.annoLanzamiento = annoLanzamiento;
-        this.stock = stock;
-        this.precio = precio;
+        setId(id);
+        setNombreProducto(nombreProducto);
+        setMarca(marca);
+        setAnnoLanzamiento(annoLanzamiento);
+        setStock(stock);
+        setPrecio(precio);
     }
 
     //Getters y Setters con validación
