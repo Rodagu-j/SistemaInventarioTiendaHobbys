@@ -8,8 +8,8 @@ public class Consola extends Producto implements Garantizable{
     //Constructor
     public Consola(String id, String nombreProducto, String marca, int annoLanzamiento, int stock, double precio, int almacenamiento, String condicion) {
         super(id, nombreProducto, marca, annoLanzamiento, stock, precio);
-        this.almacenamiento = almacenamiento;
-        this.condicion = condicion;
+        setAlmacenamiento(almacenamiento);
+        setCondicion(condicion);
     }
 
     //Getters y Setters

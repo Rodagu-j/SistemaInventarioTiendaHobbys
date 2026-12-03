@@ -6,8 +6,8 @@ public class Accesorio extends Producto implements Garantizable {
 
     public Accesorio(String id, String nombreProducto, String marca, int annoLanzamiento, int stock, double precio, String tipoPeriferico, String condicion) {
         super(id, nombreProducto, marca, annoLanzamiento, stock, precio);
-        this.tipoPeriferico = tipoPeriferico;
-        this.condicion = condicion;
+        setTipoPeriferico(tipoPeriferico);
+        setCondicion(condicion);
     }
 
     public String getTipoPeriferico() {
