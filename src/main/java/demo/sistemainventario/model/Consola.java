@@ -51,6 +51,16 @@ public class Consola extends Producto implements Garantizable{
     }
 
     @Override
+    protected String patronCodigo() {
+        return "CS-\\d{4}";
+    }
+
+    @Override
+    protected String mensajeCodigo() {
+        return "El código de una consola debe tener el formato CS-0456 (CS- y 4 dígitos)";
+    }
+
+    @Override
     public int obtenerMesesGarantia() {
         if(condicion.equals("Nueva")){
             return 12;

@@ -46,4 +46,14 @@ public class Videojuego extends Producto{
         }
         return precioFinal;
     }
+
+    @Override
+    protected String patronCodigo() {
+          return "VJ-\\d{5}";
+    }
+
+    @Override
+    protected String mensajeCodigo() {
+        return "El código de un videojuego debe tener el formato VJ-00123 (VJ- y 5 dígitos)";
+    }
 }

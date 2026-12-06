@@ -44,6 +44,16 @@ public class Accesorio extends Producto implements Garantizable {
     }
 
     @Override
+    protected String patronCodigo() {
+        return "AC-[A-Z]{2}\\d{3}";
+    }
+
+    @Override
+    protected String mensajeCodigo() {
+        return "El código de un accesorio debe tener el formato AC-CT102 (AC- y 2 letras mayúsculas y 3 dígitos)";
+    }
+
+    @Override
     public int obtenerMesesGarantia() {
         if(condicion.equals("Nueva")){
             return 6;
