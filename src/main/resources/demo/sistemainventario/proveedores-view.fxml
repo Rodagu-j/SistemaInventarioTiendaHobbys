@@ -89,20 +89,20 @@
                         <Font name="Eras Demi ITC" size="22.0" />
                      </font>
                   </Label>
-                  <TextField fx:id="razonSocialProveedor" prefHeight="39.0" prefWidth="181.0" promptText="Ejemplo: 12345678K" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <TextField fx:id="txtRazonSocialProveedor" prefHeight="39.0" prefWidth="181.0" promptText="Ejemplo: 12345678K" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                   <Label text="Teléfono" textFill="#fff023" GridPane.rowIndex="2">
                      <font>
                         <Font name="Eras Demi ITC" size="22.0" />
                      </font>
                   </Label>
-                  <TextField fx:id="telefonoProveedor" prefHeight="38.0" prefWidth="181.0" promptText="Ejemplo: 123456789" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                  <TextField fx:id="rutProveedor" prefHeight="37.0" prefWidth="181.0" promptText="Ejemplo:  12345678K" GridPane.columnIndex="1" />
+                  <TextField fx:id="txtTelefonoProveedor" prefHeight="38.0" prefWidth="181.0" promptText="Ejemplo: 123456789" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <TextField fx:id="txtRutProveedor" prefHeight="37.0" prefWidth="181.0" promptText="Ejemplo:  12345678K" GridPane.columnIndex="1" />
                   <Label text="Razon social" textFill="#fff023" GridPane.rowIndex="1">
                      <font>
                         <Font name="Eras Demi ITC" size="22.0" />
                      </font>
                   </Label>
-                  <TextField fx:id="ciudadProveedor" prefHeight="38.0" prefWidth="181.0" promptText="Ejemplo: Viña del Mar" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <TextField fx:id="txtCiudadProveedor" prefHeight="38.0" prefWidth="181.0" promptText="Ejemplo: Viña del Mar" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                </children>
             </GridPane>
             <TableView fx:id="tablaProveedores" prefHeight="343.0" prefWidth="650.0">
@@ -123,29 +123,21 @@
       </HBox>
       <HBox prefHeight="100.0" prefWidth="810.0">
          <children>
-            <Button alignment="CENTER" mnemonicParsing="false" onAction="#registrarProveedor" prefHeight="80.0" prefWidth="180.0" text="Registrar proveedor" textAlignment="CENTER">
+            <Button fx:id="btnRegistrarProveedor" alignment="CENTER" mnemonicParsing="false" prefHeight="80.0" prefWidth="180.0" text="Registrar proveedor" textAlignment="CENTER">
+               <HBox.margin>
+                  <Insets bottom="20.0" left="320.0" right="20.0" top="20.0" />
+               </HBox.margin>
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font>
+            </Button>
+            <Button fx:id="btnEliminarProveedor" mnemonicParsing="false" prefHeight="80.0" prefWidth="180.0" text="Eliminar proveedor">
                <HBox.margin>
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                </HBox.margin>
                <font>
                   <Font name="System Bold" size="15.0" />
                </font>
-            </Button>
-            <Button mnemonicParsing="false" onAction="#eliminarProveedor" prefHeight="80.0" prefWidth="180.0" text="Eliminar proveedor">
-               <HBox.margin>
-                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-               </HBox.margin>
-               <font>
-                  <Font name="System Bold" size="15.0" />
-               </font>
-            </Button>
-            <Button mnemonicParsing="false" onAction="#gestionarProductos" prefHeight="80.0" prefWidth="180.0" text="Gestionar productos">
-               <font>
-                  <Font name="System Bold" size="14.0" />
-               </font>
-               <HBox.margin>
-                  <Insets bottom="20.0" left="378.0" right="20.0" top="20.0" />
-               </HBox.margin>
             </Button>
          </children>
       </HBox>
