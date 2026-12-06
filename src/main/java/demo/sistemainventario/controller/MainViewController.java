@@ -50,9 +50,8 @@ public class MainViewController {
     @FXML
     private TableColumn<Producto, String> colEstado;
 
-    // En el FXML esta columna se llama colGarantia
     @FXML
-    private TableColumn<Producto, String> colGarantia;
+    private TableColumn<Producto, String> colObtenerMesesGarantia;
 
     @FXML
     private TableColumn<Producto, String> colMarca;
@@ -63,9 +62,8 @@ public class MainViewController {
     @FXML
     private TableColumn<Producto, String> colTipoProducto;
 
-    // En el FXML esta columna se llama colValorCalculado
     @FXML
-    private TableColumn<Producto, Double> colValorCalculado;
+    private TableColumn<Producto, Double> colCalcularPrecioCompra;
 
     @FXML
     private TableView<Producto> tablaProductos;
@@ -86,11 +84,10 @@ public class MainViewController {
         colMarca.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getMarca()));
         colAnnoLanzamiento.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getAnnoLanzamiento()));
 
-        // calcularPrecioCompra() es un método normal, no un getter: lleva paréntesis y sin "get"
-        colValorCalculado.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().calcularPrecioCompra()));
+        colCalcularPrecioCompra.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().calcularPrecioCompra()));
 
         // obtenerMesesGarantia() pertenece a Garantizable: solo los productos que la implementan tienen garantía
-        colGarantia.setCellValueFactory(c -> {
+        colObtenerMesesGarantia.setCellValueFactory(c -> {
             Producto p = c.getValue();
             if (p instanceof Garantizable g) {
                 return new SimpleStringProperty(g.obtenerMesesGarantia() + " meses");
