@@ -8,5 +8,5 @@ public interface InterfazDao<Entidad> {
     List<Entidad> obtenerTodos() throws SQLException;
     void insertar(Entidad entidad) throws SQLException;
     void actualizar(Entidad entidad) throws SQLException;
-    void eliminar(int id) throws SQLException;
+    void eliminar(String string) throws SQLException;
 }
