@@ -57,7 +57,7 @@
             <Insets left="25.0" top="5.0" />
          </padding>
       </Label>
-      <TextField fx:id="buscarProducto" prefHeight="45.0" prefWidth="844.0" promptText="Búsqueda por ID, Tipo, Nombre, Estado, etc">
+      <TextField fx:id="txtBuscarProducto" prefHeight="45.0" prefWidth="844.0" promptText="Búsqueda por ID, Tipo, Nombre, Estado, etc">
          <VBox.margin>
             <Insets left="20.0" right="500.0" top="5.0" />
          </VBox.margin>
@@ -95,7 +95,7 @@
                   <Font name="System Bold" size="15.0" />
                </font>
             </Button>
-            <Button mnemonicParsing="false" onAction="#eliminarProducto" prefHeight="80.0" prefWidth="180.0" text="Eliminar producto">
+            <Button fx:id="btnEliminarProducto" mnemonicParsing="false" prefHeight="80.0" prefWidth="180.0" text="Eliminar producto">
                <HBox.margin>
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                </HBox.margin>
