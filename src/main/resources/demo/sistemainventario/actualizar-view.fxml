@@ -13,8 +13,7 @@
 <?import javafx.scene.paint.Stop?>
 <?import javafx.scene.text.Font?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="478.0" prefWidth="559.0" style="-fx-background-color: #6e2c2c; -fx-border-color: fff023;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="478.0" prefWidth="559.0" style="-fx-background-color: #6e2c2c; -fx-border-color: fff023;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="demo.sistemainventario.controller.ActualizarController">
    <children>
       <Label text="Good Game Store">
          <font>
@@ -99,7 +98,7 @@
             <Insets bottom="20.0" left="25.0" right="25.0" top="10.0" />
          </VBox.margin>
       </GridPane>
-      <Button fx:id="btnActualizarProducto" alignment="CENTER" mnemonicParsing="false" prefHeight="80.0" prefWidth="180.0" text="Actualizar producto" textAlignment="CENTER">
+      <Button fx:id="btnActualizarProducto" alignment="CENTER" mnemonicParsing="false" onAction="#actualizarProducto" prefHeight="80.0" prefWidth="180.0" text="Actualizar producto" textAlignment="CENTER">
          <font>
             <Font name="System Bold" size="15.0" />
          </font>

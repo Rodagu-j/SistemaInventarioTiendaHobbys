@@ -16,8 +16,7 @@
 <?import javafx.scene.paint.Stop?>
 <?import javafx.scene.text.Font?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="578.0" prefWidth="1021.0" style="-fx-background-color: #6e2c2c; -fx-border-color: fff023;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="578.0" prefWidth="1021.0" style="-fx-background-color: #6e2c2c; -fx-border-color: fff023;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="demo.sistemainventario.controller.ProveedoresController">
    <children>
       <Label text="Good Game Store">
          <font>
@@ -123,7 +122,7 @@
       </HBox>
       <HBox prefHeight="100.0" prefWidth="810.0">
          <children>
-            <Button fx:id="btnRegistrarProveedor" alignment="CENTER" mnemonicParsing="false" prefHeight="80.0" prefWidth="180.0" text="Registrar proveedor" textAlignment="CENTER">
+            <Button fx:id="btnRegistrarProveedor" alignment="CENTER" mnemonicParsing="false" onAction="#registrarProveedor" prefHeight="80.0" prefWidth="180.0" text="Registrar proveedor" textAlignment="CENTER">
                <HBox.margin>
                   <Insets bottom="20.0" left="320.0" right="20.0" top="20.0" />
                </HBox.margin>
@@ -131,7 +130,7 @@
                   <Font name="System Bold" size="15.0" />
                </font>
             </Button>
-            <Button fx:id="btnEliminarProveedor" mnemonicParsing="false" prefHeight="80.0" prefWidth="180.0" text="Eliminar proveedor">
+            <Button fx:id="btnEliminarProveedor" mnemonicParsing="false" onAction="#eliminarProveedor" prefHeight="80.0" prefWidth="180.0" text="Eliminar proveedor">
                <HBox.margin>
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                </HBox.margin>
