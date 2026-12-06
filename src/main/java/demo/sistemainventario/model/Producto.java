@@ -13,6 +13,7 @@ public abstract class Producto {
 
 
     private final String codigo;
+    public int getObtenerMesesGarantia;
     private String nombreProducto;
     private String marca;
     private int annoLanzamiento;
