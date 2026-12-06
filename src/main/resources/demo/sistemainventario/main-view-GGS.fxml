@@ -13,7 +13,7 @@
 <?import javafx.scene.paint.Stop?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="687.0" prefWidth="852.0" style="-fx-background-color: #6e2c2c; -fx-border-color: fff023;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="687.0" prefWidth="852.0" style="-fx-background-color: #6e2c2c; -fx-border-color: fff023;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="demo.sistemainventario.controller.MainViewController">
    <children>
       <Label text="Good Game Store">
          <font>
@@ -79,7 +79,7 @@
       </TableView>
       <HBox prefHeight="100.0" prefWidth="810.0">
          <children>
-            <Button alignment="CENTER" mnemonicParsing="false" onAction="#registrarProducto" prefHeight="80.0" prefWidth="180.0" text="Registrar producto" textAlignment="CENTER">
+            <Button fx:id="btnRegistrarProducto" alignment="CENTER" mnemonicParsing="false" onAction="#registrarProducto" prefHeight="80.0" prefWidth="180.0" text="Registrar producto" textAlignment="CENTER">
                <HBox.margin>
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                </HBox.margin>
@@ -87,7 +87,7 @@
                   <Font name="System Bold" size="15.0" />
                </font>
             </Button>
-            <Button mnemonicParsing="false" onAction="#actualizarProducto" prefHeight="80.0" prefWidth="180.0" text="Actualizar producto">
+            <Button fx:id="btnActualizarProducto" mnemonicParsing="false" onAction="#actualizarProducto" prefHeight="80.0" prefWidth="180.0" text="Actualizar producto">
                <HBox.margin>
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                </HBox.margin>
@@ -95,7 +95,7 @@
                   <Font name="System Bold" size="15.0" />
                </font>
             </Button>
-            <Button fx:id="btnEliminarProducto" mnemonicParsing="false" prefHeight="80.0" prefWidth="180.0" text="Eliminar producto">
+            <Button fx:id="btnEliminarProducto" mnemonicParsing="false" onAction="#eliminarProducto" prefHeight="80.0" prefWidth="180.0" text="Eliminar producto">
                <HBox.margin>
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                </HBox.margin>
@@ -103,7 +103,7 @@
                   <Font name="System Bold" size="15.0" />
                </font>
             </Button>
-            <Button mnemonicParsing="false" onAction="#gestionarProveedores" prefHeight="80.0" prefWidth="180.0" text="Gestionar Provedores">
+            <Button fx:id="btnGestionarProveedores" mnemonicParsing="false" onAction="#gestionarProveedores" prefHeight="80.0" prefWidth="180.0" text="Gestionar Provedores">
                <font>
                   <Font name="System Bold" size="14.0" />
                </font>

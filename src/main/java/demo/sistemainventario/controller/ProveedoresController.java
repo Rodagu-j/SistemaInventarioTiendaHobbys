@@ -1,5 +1,6 @@
 package demo.sistemainventario.controller;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
@@ -40,5 +41,15 @@ public class ProveedoresController {
 
     @FXML
     private TextField txtTelefonoProveedor;
+
+    @FXML
+    void eliminarProveedor(ActionEvent event) {
+
+    }
+
+    @FXML
+    void registrarProveedor(ActionEvent event) {
+
+    }
 
 }

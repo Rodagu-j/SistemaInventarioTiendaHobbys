@@ -1,8 +1,7 @@
+
 package demo.sistemainventario.controller;
 
 import demo.sistemainventario.model.Producto;
-import javafx.beans.property.SimpleIntegerProperty;
-import javafx.beans.property.SimpleListProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.event.ActionEvent;
@@ -15,7 +14,16 @@ import javafx.scene.control.TextField;
 public class MainViewController {
 
     @FXML
+    private Button btnActualizarProducto;
+
+    @FXML
     private Button btnEliminarProducto;
+
+    @FXML
+    private Button btnGestionarProveedores;
+
+    @FXML
+    private Button btnRegistrarProducto;
 
     @FXML
     private TableColumn<Producto, Integer> colAnnoLanzamiento;
@@ -65,6 +73,11 @@ public class MainViewController {
 
     @FXML
     void actualizarProducto(ActionEvent event) {
+
+    }
+
+    @FXML
+    void eliminarProducto(ActionEvent event) {
 
     }
 
