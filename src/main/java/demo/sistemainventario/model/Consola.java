@@ -61,6 +61,11 @@ public class Consola extends Producto implements Garantizable{
     }
 
     @Override
+    public String getTipoProducto() {
+        return "Consola";
+    }
+
+    @Override
     public int obtenerMesesGarantia() {
         if(condicion.equals("Nueva")){
             return 12;

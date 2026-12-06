@@ -126,6 +126,7 @@ public abstract class Producto {
     public abstract double calcularPrecioCompra();
     protected abstract String patronCodigo();
     protected abstract String mensajeCodigo();
+    public abstract String getTipoProducto();
 
     @Override
     public String toString() {

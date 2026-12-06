@@ -56,4 +56,9 @@ public class Videojuego extends Producto{
     protected String mensajeCodigo() {
         return "El código de un videojuego debe tener el formato VJ-00123 (VJ- y 5 dígitos)";
     }
+
+    @Override
+    public String getTipoProducto() {
+        return "Videojuego";
+    }
 }

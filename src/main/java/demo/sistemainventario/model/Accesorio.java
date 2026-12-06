@@ -54,6 +54,11 @@ public class Accesorio extends Producto implements Garantizable {
     }
 
     @Override
+    public String getTipoProducto() {
+        return "Accesorio";
+    }
+
+    @Override
     public int obtenerMesesGarantia() {
         if(condicion.equals("Nueva")){
             return 6;
