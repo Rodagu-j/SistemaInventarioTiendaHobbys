@@ -26,6 +26,9 @@ public abstract class Producto {
 
 
     public Producto(String codigo, String nombreProducto, String marca, int annoLanzamiento, int stock, double precio, String estado, Proveedor proveedor) {
+        if (codigo == null || !codigo.matches(patronCodigo())) {
+            throw new IllegalArgumentException(mensajeCodigo());
+        }
         this.codigo = codigo;
         setNombreProducto(nombreProducto);
         setMarca(marca);
@@ -33,7 +36,7 @@ public abstract class Producto {
         setStock(stock);
         setPrecio(precio);
         setEstado(estado);
-        this.proveedor = proveedor;
+        setProveedor(proveedor);
     }
 
     public String getNombreProducto() {
@@ -42,7 +45,7 @@ public abstract class Producto {
 
     public void setNombreProducto(String nombreProducto) {
         if (nombreProducto == null || nombreProducto.trim().isEmpty()){
-            throw new IllegalArgumentException("El nombre del producto no puede ser nulo ni estar vacio");
+            throw new IllegalArgumentException("El nombre del producto no puede ser nulo ni estar vacío");
         }
         this.nombreProducto = nombreProducto;
     }
@@ -53,8 +56,9 @@ public abstract class Producto {
 
     public void setMarca(String marca){
         if(marca == null || marca.trim().isEmpty()){
-            throw new IllegalArgumentException("La marca no puede ser nula ni estar vacia");
+            throw new IllegalArgumentException("La marca no puede ser nula ni estar vacía");
         }
+        this.marca = marca;
     }
 
     public int getAnnoLanzamiento(){
@@ -65,6 +69,7 @@ public abstract class Producto {
         if(annoLanzamiento > ANIO_ACTUAL || annoLanzamiento < 2000){
             throw new IllegalArgumentException("El año de lanzamiento debe estar entre 2000 y " + ANIO_ACTUAL);
         }
+        this.annoLanzamiento = annoLanzamiento;
     }
 
     public int getStock() {
@@ -99,7 +104,7 @@ public abstract class Producto {
 
     public void setProveedor(Proveedor proveedor) {
         if(proveedor == null){
-            throw new IllegalArgumentException("Debe selecionar un proveedor");
+            throw new IllegalArgumentException("Debe seleccionar un proveedor");
         }
         this.proveedor = proveedor;
     }
@@ -116,8 +121,11 @@ public abstract class Producto {
         this.estado = estado;
     }
 
+
     //Metodo abstracto
-        public abstract double calcularPrecioCompra();
+    public abstract double calcularPrecioCompra();
+    protected abstract String patronCodigo();
+    protected abstract String mensajeCodigo();
 
     @Override
     public String toString() {
