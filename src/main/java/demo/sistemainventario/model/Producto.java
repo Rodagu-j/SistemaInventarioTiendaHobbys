@@ -1,37 +1,39 @@
 package demo.sistemainventario.model;
 
 import java.time.Year;
+import java.util.List;
 
 public abstract class Producto {
-public static final int ANIO_ACTUAL = Year.now().getValue();
 
-protected String id;
-protected String nombreProducto;
-protected String marca;
-protected int annoLanzamiento;
-protected int stock;
-protected double precio;
+    //Variable para conseguir el año actual gracias a el paquete java.time
+    public static final int ANIO_ACTUAL = Year.now().getValue();
+
+    //List de Strings ESTADOS para definir los estados posibles del producto
+    public static final List<String> ESTADOS = List.of("En bodega", "En vitrina", "Reservado", "Vendido");
+
+
+    private final String codigo;
+    private String nombreProducto;
+    private String marca;
+    private int annoLanzamiento;
+    private int stock;
+    private double precio;
+    private String estado;
+    private Proveedor proveedor;
+
 
     //Constructor
-    public Producto(String id, String nombreProducto, String marca, int annoLanzamiento, int stock, double precio) {
-        setId(id);
+
+
+    public Producto(String codigo, String nombreProducto, String marca, int annoLanzamiento, int stock, double precio, String estado, Proveedor proveedor) {
+        this.codigo = codigo;
         setNombreProducto(nombreProducto);
         setMarca(marca);
         setAnnoLanzamiento(annoLanzamiento);
         setStock(stock);
         setPrecio(precio);
-    }
-
-    //Getters y Setters con validación
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        if (id == null || id.trim().isEmpty()){
-            throw new IllegalArgumentException("La id no puede ser nula ni estar vacia");
-        }
-        this.id = id;
+        setEstado(estado);
+        this.proveedor = proveedor;
     }
 
     public String getNombreProducto() {
@@ -87,19 +89,48 @@ protected double precio;
         this.precio = precio;
     }
 
-    //Metodo abstracto
-    public abstract double calcularPrecioCompra();
+    public String getCodigo() {
+        return codigo;
+    }
 
+    public Proveedor getProveedor() {
+        return proveedor;
+    }
+
+    public void setProveedor(Proveedor proveedor) {
+        if(proveedor == null){
+            throw new IllegalArgumentException("Debe selecionar un proveedor");
+        }
+        this.proveedor = proveedor;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        if (estado == null || !ESTADOS.contains(estado)) {
+            throw new IllegalArgumentException(
+                    "El estado debe ser uno de: " + String.join(", ", ESTADOS));
+        }
+        this.estado = estado;
+    }
+
+    //Metodo abstracto
+        public abstract double calcularPrecioCompra();
 
     @Override
     public String toString() {
         return "Producto{" +
-                "id='" + id + '\'' +
+                "codigo='" + codigo + '\'' +
                 ", nombreProducto='" + nombreProducto + '\'' +
                 ", marca='" + marca + '\'' +
                 ", annoLanzamiento=" + annoLanzamiento +
                 ", stock=" + stock +
                 ", precio=" + precio +
+                ", estado='" + estado + '\'' +
+                ", proveedor=" + proveedor +
                 '}';
     }
 }
+

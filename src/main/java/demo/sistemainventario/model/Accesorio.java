@@ -4,10 +4,10 @@ public class Accesorio extends Producto implements Garantizable {
     private String tipoPeriferico;
     private String condicion;
 
-    public Accesorio(String id, String nombreProducto, String marca, int annoLanzamiento, int stock, double precio, String tipoPeriferico, String condicion) {
-        super(id, nombreProducto, marca, annoLanzamiento, stock, precio);
-        setTipoPeriferico(tipoPeriferico);
-        setCondicion(condicion);
+    public Accesorio(String codigo, String nombreProducto, String marca, int annoLanzamiento, int stock, double precio, Proveedor proveedor, String tipoPeriferico, String condicion) {
+        super(codigo, nombreProducto, marca, annoLanzamiento, stock, precio, proveedor);
+        this.tipoPeriferico = tipoPeriferico;
+        this.condicion = condicion;
     }
 
     public String getTipoPeriferico() {
@@ -36,11 +36,11 @@ public class Accesorio extends Producto implements Garantizable {
     public double calcularPrecioCompra() {
 
         int garantia = obtenerMesesGarantia();
-
+        double precioFinal = getPrecio();
         if (garantia > 0){
-            return precio + 500 * garantia;
+            return precioFinal + 500 * garantia;
         }
-        return precio;
+        return precioFinal;
     }
 
     @Override

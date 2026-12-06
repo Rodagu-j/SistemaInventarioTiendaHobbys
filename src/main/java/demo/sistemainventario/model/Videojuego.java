@@ -1,15 +1,15 @@
 package demo.sistemainventario.model;
 
-public class Juego extends Producto{
+public class Videojuego extends Producto{
 
     private String plataforma;
     private String clasificacion;
 
     //Constructor
-    public Juego(String id, String nombreProducto, String marca, int annoLanzamiento, int stock, double precio, String plataforma, String clasificacion) {
-        super(id, nombreProducto, marca, annoLanzamiento, stock, precio);
-        setPlataforma(plataforma);
-        setClasificacion(clasificacion);
+    public Videojuego(String codigo, String nombreProducto, String marca, int annoLanzamiento, int stock, double precio, Proveedor proveedor, String plataforma, String clasificacion) {
+        super(codigo, nombreProducto, marca, annoLanzamiento, stock, precio, proveedor);
+        this.plataforma = plataforma;
+        this.clasificacion = clasificacion;
     }
 
     //Getters y Setters
@@ -38,9 +38,9 @@ public class Juego extends Producto{
     //Metodo abstracto de Producto
     @Override
     public double calcularPrecioCompra() {
-        double precioFinal = precio;
-        if( ANIO_ACTUAL - annoLanzamiento > 5){
-            precioFinal = precio * 0.85;
+        double precioFinal = getPrecio();
+        if( ANIO_ACTUAL - getAnnoLanzamiento() > 5){
+            precioFinal = getPrecio() * 0.85;
         }
         return precioFinal;
     }
