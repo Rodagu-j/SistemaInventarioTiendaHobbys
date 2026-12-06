@@ -24,6 +24,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.function.Consumer;
 
 public class MainViewController {
 
@@ -129,8 +130,9 @@ public class MainViewController {
             mostrarAlerta(Alert.AlertType.WARNING, "Selecciona un producto de la tabla primero.");
             return;
         }
-        // Cuando exista ActualizarController, aquí se le pasa el producto (ver nota en la respuesta)
-        abrirVentana("/demo/sistemainventario/actualizar-view.fxml", "Actualizar producto");
+        abrirVentana("/demo/sistemainventario/actualizar-view.fxml", "Actualizar producto",
+                (ActualizarController ctrl) -> ctrl.setProducto(seleccionado));
+        tablaProductos.refresh();
         cargarProductos();
     }
 
@@ -172,9 +174,19 @@ public class MainViewController {
 
     /** Abre un FXML en una ventana modal y espera a que se cierre. */
     private void abrirVentana(String rutaFxml, String titulo) {
+        abrirVentana(rutaFxml, titulo, null);
+    }
+
+    /** Igual que la anterior, pero permite configurar el controlador de la vista antes de mostrarla. */
+    private <T> void abrirVentana(String rutaFxml, String titulo, Consumer<T> configurar) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(rutaFxml));
             Parent root = loader.load();
+
+            if (configurar != null) {
+                T controlador = loader.getController();
+                configurar.accept(controlador);
+            }
 
             Stage stage = new Stage();
             stage.setTitle(titulo);
