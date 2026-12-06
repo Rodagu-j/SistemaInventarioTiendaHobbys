@@ -6,10 +6,12 @@ public class Videojuego extends Producto{
     private String clasificacion;
 
     //Constructor
-    public Videojuego(String codigo, String nombreProducto, String marca, int annoLanzamiento, int stock, double precio, Proveedor proveedor, String plataforma, String clasificacion) {
-        super(codigo, nombreProducto, marca, annoLanzamiento, stock, precio, proveedor);
-        this.plataforma = plataforma;
-        this.clasificacion = clasificacion;
+
+
+    public Videojuego(String codigo, String nombreProducto, String marca, int annoLanzamiento, int stock, double precio, String estado, Proveedor proveedor, String plataforma, String clasificacion) {
+        super(codigo, nombreProducto, marca, annoLanzamiento, stock, precio, estado, proveedor);
+        setPlataforma(plataforma);
+        setClasificacion(clasificacion);
     }
 
     //Getters y Setters
