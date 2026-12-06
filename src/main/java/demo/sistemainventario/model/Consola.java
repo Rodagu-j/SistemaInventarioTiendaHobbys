@@ -6,10 +6,10 @@ public class Consola extends Producto implements Garantizable{
     private String condicion;
 
     //Constructor
-    public Consola(String id, String nombreProducto, String marca, int annoLanzamiento, int stock, double precio, int almacenamiento, String condicion) {
-        super(id, nombreProducto, marca, annoLanzamiento, stock, precio);
-        setAlmacenamiento(almacenamiento);
+    public Consola(String codigo, String nombreProducto, String marca, int annoLanzamiento, int stock, double precio, Proveedor proveedor, String condicion, int almacenamiento) {
+        super(codigo, nombreProducto, marca, annoLanzamiento, stock, precio, proveedor);
         setCondicion(condicion);
+        setAlmacenamiento(almacenamiento);
     }
 
     //Getters y Setters
@@ -39,11 +39,11 @@ public class Consola extends Producto implements Garantizable{
     //Metodo abstracto de Producto
     @Override
     public double calcularPrecioCompra() {
-        double precioFinal = precio;
+        double precioFinal = getPrecio();
         if (getCondicion().equals("Nueva")){
             precioFinal += 15000;
         }else if (getCondicion().equals("Usada")){
-            precioFinal = precio * 0.80;
+            precioFinal = precioFinal * 0.80;
         }
         return precioFinal;
     }
