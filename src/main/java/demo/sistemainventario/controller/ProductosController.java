@@ -1,5 +1,6 @@
 package demo.sistemainventario.controller;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -11,6 +12,18 @@ public class ProductosController {
     private Button btnAgregarProducto;
 
     @FXML
+    private ComboBox<?> cbClasificacionVideojuego;
+
+    @FXML
+    private ComboBox<?> cbCondicion;
+
+    @FXML
+    private ComboBox<?> cbPlataformaVideojuego;
+
+    @FXML
+    private ComboBox<?> cbTipoPeriférico;
+
+    @FXML
     private ComboBox<?> cbTipoProducto;
 
     @FXML
@@ -20,25 +33,16 @@ public class ProductosController {
     private TextField txtAnnoLanzamientoProducto;
 
     @FXML
-    private TextField txtClasificacionVideojuego;
-
-    @FXML
     private TextField txtCodigoProducto;
 
     @FXML
-    private TextField txtCondicion;
-
-    @FXML
-    private TextField txtEstadoProducto;
+    private ComboBox<?> txtEstadoProducto;
 
     @FXML
     private TextField txtMarcaProducto;
 
     @FXML
     private TextField txtNombreProducto;
-
-    @FXML
-    private TextField txtPlataformaVideojuego;
 
     @FXML
     private TextField txtPrecioProducto;
@@ -50,6 +54,8 @@ public class ProductosController {
     private TextField txtStockProducto;
 
     @FXML
-    private TextField txtTipoPeriférico;
+    void agregarProducto(ActionEvent event) {
+
+    }
 
 }
